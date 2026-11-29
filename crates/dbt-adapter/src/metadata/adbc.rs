@@ -126,7 +126,8 @@ fn relations_from_get_objects(
                         ));
                     }
                 },
-                _ => RelationType::from_adapter_type(adapter_type, types.value(row)),
+                _ => RelationType::from_adapter_type(adapter_type, types.value(row))
+                    .map_err(|e| AdapterError::new(AdapterErrorKind::Internal, e.to_string()))?,
             };
             result.push(Arc::new(
                 Relation::new(
